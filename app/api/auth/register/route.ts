@@ -20,21 +20,15 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const email = parsed.data.email.toLowerCase();
   const username = parsed.data.username.toLowerCase();
 
-  const exists = await prisma.user.findFirst({
-    where: { OR: [{ email }, { username }] },
-    select: { email: true, username: true },
+  const exists = await prisma.user.findUnique({
+    where: { username },
+    select: { username: true },
   });
   if (exists) {
     return NextResponse.json(
-      {
-        error:
-          exists.email === email
-            ? "An account with this email already exists"
-            : "That username is already taken",
-      },
+      { error: "That username is already taken" },
       { status: 409 },
     );
   }
@@ -43,7 +37,6 @@ export async function POST(request: NextRequest) {
     data: {
       name: parsed.data.name.trim(),
       username,
-      email,
       passwordHash: await hashPassword(parsed.data.password),
       status: "online",
       lastSeenAt: new Date(),
@@ -54,7 +47,6 @@ export async function POST(request: NextRequest) {
     id: user.id,
     name: user.name,
     username: user.username,
-    email: user.email,
   });
 
   const response = NextResponse.json(
@@ -63,7 +55,6 @@ export async function POST(request: NextRequest) {
         id: user.id,
         name: user.name,
         username: user.username,
-        email: user.email,
         avatarUrl: user.avatarUrl,
         bio: user.bio,
         status: "online",

@@ -44,13 +44,13 @@ npm run dev:all
 
 After `npm run db:seed`, every demo user has the password `demo1234`:
 
-| Email | Notes |
+| Username | Notes |
 | --- | --- |
-| `aria@mess.app` | Main account with unread messages and call history |
-| `noah@mess.app` | Online friend, active conversation |
-| `maya@mess.app` | Away friend |
-| `leo@mess.app` | Offline friend |
-| `sofia@mess.app` | Has a pending friend request to Aria |
+| `aria` | Main account with unread messages and call history |
+| `noah` | Online friend, active conversation |
+| `maya` | Away friend |
+| `leo` | Offline friend |
+| `sofia` | Has a pending friend request to Aria |
 
 ## Scripts
 

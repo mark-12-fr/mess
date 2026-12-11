@@ -10,7 +10,6 @@ export type PublicUser = {
 };
 
 export type AuthUser = PublicUser & {
-  email: string;
   bio?: string | null;
   createdAt?: string;
 };

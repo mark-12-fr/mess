@@ -9,7 +9,6 @@ export type SessionUser = {
   id: string;
   name: string;
   username: string;
-  email: string;
 };
 
 export async function createSessionToken(user: SessionUser) {
@@ -32,14 +31,13 @@ export async function getSessionUser(
   try {
     const { payload } = await jwtVerify(token, authSecret());
     const id = typeof payload.id === "string" ? payload.id : payload.sub;
-    if (typeof id !== "string" || typeof payload.email !== "string") {
+    if (typeof id !== "string") {
       return null;
     }
     return {
       id,
       name: typeof payload.name === "string" ? payload.name : "",
       username: typeof payload.username === "string" ? payload.username : "",
-      email: payload.email,
     };
   } catch {
     return null;

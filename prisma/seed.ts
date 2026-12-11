@@ -29,7 +29,6 @@ async function main() {
       data: {
         name: "Aria Bennett",
         username: "aria",
-        email: "aria@mess.app",
         passwordHash,
         bio: "Photographer chasing golden hour. Prints, coffee, and long walks with a camera.",
         status: "online",
@@ -41,7 +40,6 @@ async function main() {
       data: {
         name: "Noah Rivera",
         username: "noah",
-        email: "noah@mess.app",
         passwordHash,
         bio: "Zine editor. Collector of film grain and good conversation.",
         status: "online",
@@ -53,7 +51,6 @@ async function main() {
       data: {
         name: "Maya Chen",
         username: "maya",
-        email: "maya@mess.app",
         passwordHash,
         bio: "Product designer. I make interfaces and playlists, usually at the same time.",
         status: "away",
@@ -65,7 +62,6 @@ async function main() {
       data: {
         name: "Leo Martins",
         username: "leo",
-        email: "leo@mess.app",
         passwordHash,
         bio: "Analog cameras, weekend markets, and the occasional road trip.",
         status: "offline",
@@ -77,7 +73,6 @@ async function main() {
       data: {
         name: "Sofia Almeida",
         username: "sofia",
-        email: "sofia@mess.app",
         passwordHash,
         bio: "Illustrator. Currently drawing tiny buildings and big skies.",
         status: "online",
@@ -89,7 +84,6 @@ async function main() {
       data: {
         name: "Jules Park",
         username: "jules",
-        email: "jules@mess.app",
         passwordHash,
         bio: "Sound designer. If it hums, I probably recorded it.",
         status: "offline",
@@ -446,12 +440,12 @@ async function main() {
     [
       "",
       "Demo accounts (password for all: demo1234)",
-      "  aria@mess.app   — main account, has unread messages",
-      "  noah@mess.app",
-      "  maya@mess.app",
-      "  leo@mess.app",
-      "  sofia@mess.app  — has a pending request to Aria",
-      "  jules@mess.app",
+      "  aria    — main account, has unread messages",
+      "  noah",
+      "  maya",
+      "  leo",
+      "  sofia   — has a pending request to Aria",
+      "  jules",
       "",
       `Conversations: ${[noahConversation, mayaConversation, leoConversation].length}`,
       `Call records:  ${calls.length}`,

@@ -21,12 +21,12 @@ export async function POST(request: NextRequest) {
   }
 
   const user = await prisma.user.findUnique({
-    where: { email: parsed.data.email.toLowerCase() },
+    where: { username: parsed.data.username.toLowerCase() },
   });
 
   if (!user || !(await verifyPassword(parsed.data.password, user.passwordHash))) {
     return NextResponse.json(
-      { error: "Incorrect email or password" },
+      { error: "Incorrect username or password" },
       { status: 401 },
     );
   }
@@ -40,7 +40,6 @@ export async function POST(request: NextRequest) {
     id: user.id,
     name: user.name,
     username: user.username,
-    email: user.email,
   });
 
   const response = NextResponse.json({
@@ -48,7 +47,6 @@ export async function POST(request: NextRequest) {
       id: user.id,
       name: user.name,
       username: user.username,
-      email: user.email,
       avatarUrl: user.avatarUrl,
       bio: user.bio,
       status: "online",

@@ -9,7 +9,6 @@ export const publicUserSelect = {
 
 export const selfUserSelect = {
   ...publicUserSelect,
-  email: true,
   bio: true,
   createdAt: true,
 } as const;

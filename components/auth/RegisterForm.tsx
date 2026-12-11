@@ -22,7 +22,7 @@ export function RegisterForm() {
 
   const form = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
-    defaultValues: { name: "", username: "", email: "", password: "" },
+    defaultValues: { name: "", username: "", password: "" },
     mode: "onBlur",
   });
 
@@ -71,16 +71,6 @@ export function RegisterForm() {
           {...form.register("username")}
         />
       </div>
-
-      <Input
-        label="Email"
-        type="email"
-        autoComplete="email"
-        placeholder="you@example.com"
-        leftIcon={<span className="text-[13px] font-semibold">@</span>}
-        error={form.formState.errors.email?.message}
-        {...form.register("email")}
-      />
 
       <Input
         label="Password"

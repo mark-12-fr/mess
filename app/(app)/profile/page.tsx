@@ -9,7 +9,6 @@ import {
   Copy,
   Inbox,
   LogOut,
-  Mail,
   MessageCircle,
   Pencil,
   Phone,
@@ -279,14 +278,6 @@ export default function ProfilePage() {
                 <AtSign className="h-3 w-3" /> Username
               </dt>
               <dd className="text-right text-[12px] font-medium">@{user.username}</dd>
-            </div>
-            <div className="flex items-start justify-between gap-4 border-b border-line pb-3">
-              <dt className="flex items-center gap-2 text-[11px] text-faint">
-                <Mail className="h-3 w-3" /> Email
-              </dt>
-              <dd className="max-w-[220px] truncate text-right text-[12px] font-medium">
-                {user.email}
-              </dd>
             </div>
             <div className="flex items-start justify-between gap-4">
               <dt className="flex items-center gap-2 text-[11px] text-faint">

@@ -22,7 +22,7 @@ export function LoginForm() {
 
   const form = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: "", password: "" },
+    defaultValues: { username: "", password: "" },
     mode: "onBlur",
   });
 
@@ -52,7 +52,7 @@ export function LoginForm() {
   });
 
   function fillDemo() {
-    form.setValue("email", "aria@mess.app", { shouldValidate: true });
+    form.setValue("username", "aria", { shouldValidate: true });
     form.setValue("password", "demo1234", { shouldValidate: true });
     setServerError(null);
     toast.info("Demo account filled", "Press Sign in to explore mess.");
@@ -61,13 +61,12 @@ export function LoginForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
       <Input
-        label="Email"
-        type="email"
-        autoComplete="email"
-        placeholder="you@example.com"
+        label="Username"
+        autoComplete="username"
+        placeholder="aria"
         leftIcon={<span className="text-[13px] font-semibold">@</span>}
-        error={form.formState.errors.email?.message}
-        {...form.register("email")}
+        error={form.formState.errors.username?.message}
+        {...form.register("username")}
       />
 
       <Input
@@ -123,7 +122,7 @@ export function LoginForm() {
       >
         <Sparkles className="h-3.5 w-3.5 text-[#e6683c]" />
         Try the demo account
-        <span className="text-faint">aria@mess.app · demo1234</span>
+        <span className="text-faint">aria · demo1234</span>
       </button>
     </form>
   );
