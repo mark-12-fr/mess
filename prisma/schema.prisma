@@ -1,0 +1,115 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String               @id @default(cuid())
+  name                String
+  username            String               @unique
+  email               String               @unique
+  passwordHash        String
+  bio                 String?
+  avatarUrl           String?
+  status              String               @default("offline")
+  lastSeenAt          DateTime             @default(now())
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  sentFriends         Friendship[]         @relation("FriendSender")
+  receivedFriends     Friendship[]         @relation("FriendReceiver")
+  conversationMembers ConversationMember[]
+  sentMessages        Message[]            @relation("MessageSender")
+  callParticipants    CallParticipant[]
+  sentCalls           CallLog[]            @relation("CallCaller")
+  receivedCalls       CallLog[]            @relation("CallReceiver")
+
+  @@index([status])
+  @@index([username])
+}
+
+model Friendship {
+  id          String   @id @default(cuid())
+  requesterId String
+  addresseeId String
+  status      String   @default("pending")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  requester   User     @relation("FriendSender", fields: [requesterId], references: [id], onDelete: Cascade)
+  addressee   User     @relation("FriendReceiver", fields: [addresseeId], references: [id], onDelete: Cascade)
+
+  @@unique([requesterId, addresseeId])
+  @@index([addresseeId, status])
+  @@index([requesterId, status])
+}
+
+model Conversation {
+  id        String               @id @default(cuid())
+  createdAt DateTime             @default(now())
+  updatedAt DateTime             @updatedAt
+  members   ConversationMember[]
+  messages  Message[]
+
+  @@index([updatedAt])
+}
+
+model ConversationMember {
+  id             String       @id @default(cuid())
+  conversationId String
+  userId         String
+  lastReadAt     DateTime?
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([conversationId, userId])
+  @@index([userId])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  senderId       String
+  body           String
+  status         String       @default("sent")
+  readAt         DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender         User         @relation("MessageSender", fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@index([senderId])
+}
+
+model CallLog {
+  id           String            @id @default(cuid())
+  callerId     String
+  receiverId   String
+  type         String
+  status       String
+  startedAt    DateTime          @default(now())
+  answeredAt   DateTime?
+  endedAt      DateTime?
+  duration     Int?
+  caller       User              @relation("CallCaller", fields: [callerId], references: [id], onDelete: Cascade)
+  receiver     User              @relation("CallReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
+  participants CallParticipant[]
+
+  @@index([callerId, startedAt])
+  @@index([receiverId, startedAt])
+}
+
+model CallParticipant {
+  id       String   @id @default(cuid())
+  callId   String
+  userId   String
+  joinedAt DateTime @default(now())
+  leftAt   DateTime?
+  call     CallLog  @relation(fields: [callId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([callId, userId])
+}

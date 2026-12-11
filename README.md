@@ -1,36 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# mess
 
-## Getting Started
+A self-hosted, Instagram-inspired messenger with friends, real-time 1:1 chat,
+presence, read receipts, and peer-to-peer WebRTC voice and video calls.
 
-First, run the development server:
+- **Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, Prisma + SQLite
+- **Real-time:** self-hosted `ws` signaling server + browser WebRTC
+- **Auth:** JWT session cookie (`mess_session`) and short-lived WebSocket tokens
+- **UI:** dark by default, light/system modes, responsive desktop rail + mobile tabs
+
+## Requirements
+
+- Node.js 20+ (Node 22+ recommended)
+- npm
+
+No paid services are required. STUN is public by default; add your own TURN
+server for reliable calls behind strict NATs.
+
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local        # Windows: copy .env.example .env.local
+# edit NEXTAUTH_SECRET (required in production)
+npx prisma generate
+npx prisma db push
+npm run db:seed                   # optional demo data
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run both processes in separate terminals:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run dev        # Next.js on http://localhost:3000
+npm run dev:ws     # signaling server on ws://localhost:3001
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Or run both together:
 
-## Learn More
+```bash
+npm run dev:all
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Demo accounts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+After `npm run db:seed`, every demo user has the password `demo1234`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Email | Notes |
+| --- | --- |
+| `aria@mess.app` | Main account with unread messages and call history |
+| `noah@mess.app` | Online friend, active conversation |
+| `maya@mess.app` | Away friend |
+| `leo@mess.app` | Offline friend |
+| `sofia@mess.app` | Has a pending friend request to Aria |
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start Next.js |
+| `npm run dev:ws` | Start the WebSocket signaling server |
+| `npm run dev:all` | Start both development processes |
+| `npm run build` | Production build (also type-checks) |
+| `npm run start` | Start the production Next.js server |
+| `npm run start:ws` | Start the production signaling server |
+| `npm run lint` | ESLint |
+| `npm run db:push` | Apply the Prisma schema to SQLite |
+| `npm run db:seed` | Reset and seed demo data |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Environment
+
+See `.env.example` for the complete list.
+
+- `DATABASE_URL` — SQLite URL. `file:./dev.db` resolves inside `prisma/`.
+- `NEXTAUTH_SECRET` — signs session and WebSocket JWTs. Required in production.
+- `WS_PORT` — signaling port (default `3001`).
+- `NEXT_PUBLIC_WS_URL` — browser-visible WebSocket URL.
+- `NEXT_PUBLIC_STUN_URL` — STUN server.
+- `NEXT_PUBLIC_TURN_*` — optional TURN credentials for restrictive networks.
+
+## How it works
+
+- The browser authenticates with an HTTP-only session cookie. `/api/auth/ws-token`
+  issues a two-minute JWT that is passed to the signaling server in the query
+  string.
+- Messages are persisted through `POST /api/messages`, then announced over the
+  WebSocket (`message:new`). Typing, read receipts, and presence are relayed by
+  the signaling server.
+- Calls are created in the database first, then signaled over WebSocket. WebRTC
+  media is peer-to-peer; the server only relays SDP and ICE candidates. ICE
+  restarts and connection-state monitoring are handled by the client.
+- Call history is read from `/api/calls`; call summaries are finalized by the
+  signaling server when a call ends, is declined, cancelled, or missed.
+
+## Deployment
+
+The Next.js app and WebSocket server both need a long-running Node.js host.
+Serverless platforms that do not support persistent WebSockets are not suitable.
+
+1. Build with `npm run build`, then run `npm run start` and `npm run start:ws`
+   (for example under systemd, Docker, or a PaaS with persistent processes).
+2. Put both behind HTTPS/WSS. Set `NEXT_PUBLIC_WS_URL` to the public `wss://`
+   URL. If the paths differ, route WebSocket upgrades to `WS_PORT`.
+3. Provide a production `NEXTAUTH_SECRET` and a persistent SQLite volume (or
+   switch the Prisma datasource to PostgreSQL for multi-instance deployments).
+4. Add TURN credentials if users may be behind symmetric NATs.
+5. Run `npx prisma db push` (or migrations) on deploy.
+
+## Privacy
+
+Chats, presence, and calls are self-hosted. WebRTC media is encrypted in transit
+(DTLS-SRTP) and does not pass through the signaling server. The server stores
+account data, messages, and call metadata in the configured database.
