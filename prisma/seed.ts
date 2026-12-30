@@ -1,6 +1,10 @@
-import "dotenv/config";
+import dotenv from "dotenv";
 import { PrismaClient } from "@prisma/client";
+import { encryptText } from "../lib/crypto";
 import { hashPassword } from "../lib/password";
+
+dotenv.config({ path: ".env.local" });
+dotenv.config();
 
 const prisma = new PrismaClient();
 
@@ -152,84 +156,84 @@ async function main() {
         create: [
           {
             senderId: aria.id,
-            body: "Noah! Did you see the new photos from the coast trip?",
+            body: encryptText("Noah! Did you see the new photos from the coast trip?"),
             status: "read",
             readAt: ago(61 * MINUTE),
             createdAt: ago(62 * MINUTE),
           },
           {
             senderId: noah.id,
-            body: "Just opened them. That sunset shot is unreal.",
+            body: encryptText("Just opened them. That sunset shot is unreal."),
             status: "read",
             readAt: ago(59 * MINUTE),
             createdAt: ago(60 * MINUTE),
           },
           {
             senderId: aria.id,
-            body: "Right? I almost didn't post it because the colors looked fake.",
+            body: encryptText("Right? I almost didn't post it because the colors looked fake."),
             status: "read",
             readAt: ago(57 * MINUTE),
             createdAt: ago(58 * MINUTE),
           },
           {
             senderId: noah.id,
-            body: "They look like a film preset. Leave it.",
+            body: encryptText("They look like a film preset. Leave it."),
             status: "read",
             readAt: ago(55 * MINUTE),
             createdAt: ago(56 * MINUTE),
           },
           {
             senderId: aria.id,
-            body: "Sending you the full set tonight.",
+            body: encryptText("Sending you the full set tonight."),
             status: "read",
             readAt: ago(54 * MINUTE),
             createdAt: ago(55 * MINUTE),
           },
           {
             senderId: noah.id,
-            body: "Perfect. I'll pick three for the zine.",
+            body: encryptText("Perfect. I'll pick three for the zine."),
             status: "read",
             readAt: ago(49 * MINUTE),
             createdAt: ago(50 * MINUTE),
           },
           {
             senderId: aria.id,
-            body: "There's one with the dog running through the frame — that's the cover.",
+            body: encryptText("There's one with the dog running through the frame — that's the cover."),
             status: "read",
             readAt: ago(47 * MINUTE),
             createdAt: ago(48 * MINUTE),
           },
           {
             senderId: noah.id,
-            body: "Okay now I'm excited.",
+            body: encryptText("Okay now I'm excited."),
             status: "read",
             readAt: ago(44 * MINUTE),
             createdAt: ago(45 * MINUTE),
           },
           {
             senderId: aria.id,
-            body: "Also, are we still on for coffee Thursday?",
+            body: encryptText("Also, are we still on for coffee Thursday?"),
             status: "read",
             readAt: ago(19 * MINUTE),
             createdAt: ago(20 * MINUTE),
           },
           {
             senderId: noah.id,
-            body: "Yes. 10am at the usual place?",
+            body: encryptText("Yes. 10am at the usual place?"),
             status: "read",
             readAt: ago(17 * MINUTE),
             createdAt: ago(18 * MINUTE),
           },
           {
             senderId: aria.id,
-            body: "Works for me. I'll bring the prints.",
+            body: encryptText("Works for me. I'll bring the prints."),
             status: "read",
             readAt: ago(11 * MINUTE),
             createdAt: ago(12 * MINUTE),
           },
           {
             senderId: noah.id,
-            body: "Can't wait. I still can't believe how good that light was.",
+            body: encryptText("Can't wait. I still can't believe how good that light was."),
             status: "sent",
             createdAt: ago(6 * MINUTE),
           },
@@ -252,28 +256,28 @@ async function main() {
         create: [
           {
             senderId: maya.id,
-            body: "Your playlist got me through the entire deadline.",
+            body: encryptText("Your playlist got me through the entire deadline."),
             status: "read",
             readAt: ago(178 * MINUTE),
             createdAt: ago(180 * MINUTE),
           },
           {
             senderId: aria.id,
-            body: "The one with the slow synths?",
+            body: encryptText("The one with the slow synths?"),
             status: "read",
             readAt: ago(177 * MINUTE),
             createdAt: ago(178 * MINUTE),
           },
           {
             senderId: maya.id,
-            body: "That's the one. Track four on repeat.",
+            body: encryptText("That's the one. Track four on repeat."),
             status: "read",
             readAt: ago(175 * MINUTE),
             createdAt: ago(176 * MINUTE),
           },
           {
             senderId: aria.id,
-            body: "I'll send you the extended version later.",
+            body: encryptText("I'll send you the extended version later."),
             status: "read",
             readAt: ago(41 * MINUTE),
             createdAt: ago(42 * MINUTE),
@@ -297,35 +301,35 @@ async function main() {
         create: [
           {
             senderId: leo.id,
-            body: "Found that camera shop we talked about. They have the 35mm.",
+            body: encryptText("Found that camera shop we talked about. They have the 35mm."),
             status: "read",
             readAt: ago(25.5 * HOUR),
             createdAt: ago(26 * HOUR),
           },
           {
             senderId: aria.id,
-            body: "No way. Is it the one with the dented hood?",
+            body: encryptText("No way. Is it the one with the dented hood?"),
             status: "read",
             readAt: ago(25 * HOUR),
             createdAt: ago(25 * HOUR),
           },
           {
             senderId: leo.id,
-            body: "Exactly that one. They want €240.",
+            body: encryptText("Exactly that one. They want €240."),
             status: "read",
             readAt: ago(24 * HOUR),
             createdAt: ago(24.5 * HOUR),
           },
           {
             senderId: aria.id,
-            body: "That's a steal if the glass is clean.",
+            body: encryptText("That's a steal if the glass is clean."),
             status: "read",
             readAt: ago(23.75 * HOUR),
             createdAt: ago(24 * HOUR),
           },
           {
             senderId: leo.id,
-            body: "Want to go look Saturday?",
+            body: encryptText("Want to go look Saturday?"),
             status: "sent",
             createdAt: ago(23 * HOUR),
           },

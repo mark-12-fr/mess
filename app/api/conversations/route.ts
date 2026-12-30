@@ -3,6 +3,7 @@ import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { publicUserSelect } from "@/lib/selects";
 import { conversationCreateSchema } from "@/lib/validations";
+import { decryptText } from "@/lib/crypto";
 
 export async function GET(request: NextRequest) {
   const session = await getSessionUser(request);
@@ -35,7 +36,15 @@ export async function GET(request: NextRequest) {
     orderBy: { updatedAt: "desc" },
   });
 
-  return NextResponse.json({ conversations });
+  return NextResponse.json({
+    conversations: conversations.map((conversation) => ({
+      ...conversation,
+      messages: conversation.messages.map((message) => ({
+        ...message,
+        body: decryptText(message.body),
+      })),
+    })),
+  });
 }
 
 export async function POST(request: NextRequest) {

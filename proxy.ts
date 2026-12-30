@@ -11,7 +11,7 @@ export async function proxy(request: NextRequest) {
   let authenticated = false;
   if (token) {
     try {
-      await jwtVerify(token, authSecret());
+      await jwtVerify(token, authSecret(), { audience: "mess-session" });
       authenticated = true;
     } catch {
       authenticated = false;

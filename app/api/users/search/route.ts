@@ -20,7 +20,10 @@ export async function GET(request: NextRequest) {
   const users = await prisma.user.findMany({
     where: {
       id: { not: session.id },
-      OR: [{ username: { contains: query } }, { name: { contains: query } }],
+      OR: [
+        { username: { contains: query, mode: "insensitive" } },
+        { name: { contains: query, mode: "insensitive" } },
+      ],
       // Hide accounts that already blocked you. This app has no block model.
     },
     take: 20,

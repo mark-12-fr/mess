@@ -17,6 +17,7 @@ export async function createSessionToken(user: SessionUser) {
     .setIssuedAt()
     .setExpirationTime("7d")
     .setSubject(user.id)
+    .setAudience("mess-session")
     .sign(authSecret());
 }
 
@@ -29,7 +30,9 @@ export async function getSessionUser(
   if (!token) return null;
 
   try {
-    const { payload } = await jwtVerify(token, authSecret());
+    const { payload } = await jwtVerify(token, authSecret(), {
+      audience: "mess-session",
+    });
     const id = typeof payload.id === "string" ? payload.id : payload.sub;
     if (typeof id !== "string") {
       return null;

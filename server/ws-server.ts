@@ -4,10 +4,11 @@ import { createServer } from "node:http";
 import { WebSocketServer, WebSocket, type RawData } from "ws";
 import { prisma } from "../lib/prisma";
 import { verifySocketToken } from "../lib/ws-token";
+import { decryptText } from "../lib/crypto";
 import type { ClientEvent, ServerEvent } from "../types/ws";
 import type { CallKind } from "../types";
 
-const port = Number(process.env.WS_PORT ?? 3001);
+const port = Number(process.env.WS_PORT ?? process.env.PORT ?? 3001);
 
 type AuthedSocket = WebSocket & {
   userId?: string;
@@ -265,7 +266,7 @@ async function handleEvent(socket: AuthedSocket, event: ClientEvent) {
           id: message.id,
           conversationId,
           senderId: userId,
-          body: message.body,
+          body: decryptText(message.body),
           status:
             message.status === "read"
               ? "read"

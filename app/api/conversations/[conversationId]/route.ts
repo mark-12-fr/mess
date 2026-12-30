@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { publicUserSelect } from "@/lib/selects";
+import { decryptText } from "@/lib/crypto";
 
 export async function GET(
   request: NextRequest,
@@ -49,7 +50,9 @@ export async function GET(
   return NextResponse.json({
     conversation: {
       ...conversation,
-      messages: [...conversation.messages].reverse(),
+      messages: [...conversation.messages]
+        .reverse()
+        .map((message) => ({ ...message, body: decryptText(message.body) })),
     },
   });
 }

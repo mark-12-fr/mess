@@ -2,11 +2,26 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { messageSchema } from "@/lib/validations";
+import { encryptText } from "@/lib/crypto";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 export async function POST(request: NextRequest) {
   const session = await getSessionUser(request);
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const limit = checkRateLimit(`messages:${session.id}`, 20, 10_000);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      {
+        error: `You're sending messages too fast. Try again in ${limit.retryAfterSeconds}s.`,
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(limit.retryAfterSeconds) },
+      },
+    );
   }
 
   let payload: unknown;
@@ -40,7 +55,7 @@ export async function POST(request: NextRequest) {
     data: {
       conversationId: parsed.data.conversationId,
       senderId: session.id,
-      body: parsed.data.body,
+      body: encryptText(parsed.data.body),
       status: "sent",
     },
     select: {
@@ -59,5 +74,8 @@ export async function POST(request: NextRequest) {
     data: { updatedAt: new Date() },
   });
 
-  return NextResponse.json({ message }, { status: 201 });
+  return NextResponse.json(
+    { message: { ...message, body: parsed.data.body } },
+    { status: 201 },
+  );
 }
