@@ -8,7 +8,6 @@ import {
   ChevronRight,
   LogOut,
   Moon,
-  Phone,
   Sun,
   UserRound,
   Users,
@@ -139,14 +138,6 @@ export function ProfileMenu() {
                 className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-muted transition hover:bg-surface-2 hover:text-foreground"
               >
                 <Users className="h-4 w-4" /> Friends
-                <ChevronRight className="ml-auto h-3.5 w-3.5 text-faint" />
-              </Link>
-              <Link
-                href="/calls"
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-muted transition hover:bg-surface-2 hover:text-foreground"
-              >
-                <Phone className="h-4 w-4" /> Call history
                 <ChevronRight className="ml-auto h-3.5 w-3.5 text-faint" />
               </Link>
             </div>

@@ -6,7 +6,6 @@ import {
   ChevronLeft,
   ChevronRight,
   MessageCircle,
-  Phone,
   UserRound,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -24,7 +23,6 @@ const items = [
     icon: MessageCircle,
     match: ["/dashboard", "/chat"],
   },
-  { href: "/calls", label: "Calls", icon: Phone, match: ["/calls"] },
   { href: "/profile", label: "Profile", icon: UserRound, match: ["/profile"] },
 ];
 

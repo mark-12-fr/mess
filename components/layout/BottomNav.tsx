@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { MessageCircle, Phone, UserRound } from "lucide-react";
+import { MessageCircle, UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const items = [
   { href: "/dashboard", label: "Chats", icon: MessageCircle, match: ["/dashboard", "/chat"] },
-  { href: "/calls", label: "Calls", icon: Phone, match: ["/calls"] },
   { href: "/profile", label: "Profile", icon: UserRound, match: ["/profile"] },
 ];
 
