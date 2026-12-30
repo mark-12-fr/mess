@@ -4,7 +4,6 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
-  Inbox,
   RefreshCw,
   Search,
   UserPlus,
@@ -116,16 +115,8 @@ function FriendsContent() {
         }
       />
 
-      <div className="flex flex-wrap items-center gap-2 px-5 pb-5 md:px-8">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2/50 px-3 py-1 text-[10px] font-medium text-muted">
-          <Users className="h-3 w-3" />
-          {friends.length} {friends.length === 1 ? "friend" : "friends"}
-        </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2/50 px-3 py-1 text-[10px] font-medium text-muted">
-          <Inbox className="h-3 w-3" />
-          {incoming.length} incoming · {outgoing.length} sent
-        </span>
-        {error ? (
+      {error ? (
+        <div className="flex flex-wrap items-center gap-2 px-5 pb-5 md:px-8">
           <span className="inline-flex items-center gap-2 rounded-full border border-rose-500/20 bg-rose-500/10 px-3 py-1 text-[10px] font-medium text-rose-300">
             {error}
             <button
@@ -136,8 +127,8 @@ function FriendsContent() {
               Retry
             </button>
           </span>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
 
       <div className="px-5 md:px-8">
         <div className="inline-flex w-full gap-1 rounded-full border border-line bg-surface-2/35 p-1 sm:w-auto">
