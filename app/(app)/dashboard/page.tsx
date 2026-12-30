@@ -8,7 +8,6 @@ import {
   Users,
 } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
-import { Badge } from "@/components/ui/Badge";
 import { buttonStyles } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -78,72 +77,26 @@ export default function DashboardPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 md:px-8 md:py-8">
-      <section className="relative overflow-hidden rounded-[28px] border border-line bg-surface/45 p-6 shadow-soft sm:p-8">
-        <div
-          aria-hidden="true"
-          className="ig-gradient pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full opacity-[0.1] blur-[80px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-[#bc1888] opacity-[0.07] blur-[90px]"
-        />
-        <div className="dot-grid pointer-events-none absolute inset-0 opacity-[0.06]" />
-
-        <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div className="min-w-0">
-            <Badge variant="outline" dot className="border-line bg-surface-2/40">
-              {onlineFriends.length > 0
-                ? `${onlineFriends.length} ${onlineFriends.length === 1 ? "person" : "people"} around`
-                : "Your circle is quiet"}
-            </Badge>
-            <h1 className="mt-4 text-balance text-[30px] font-semibold leading-[1.08] tracking-[-0.045em] sm:text-[36px]">
-              {greeting()}, <span className="ig-text">{firstName}</span>.
-            </h1>
-            <p className="mt-2 max-w-lg text-[13px] leading-relaxed text-muted">
-              The inbox is yours. Pick up a thread, check in on someone, or make
-              a call that skips the small talk.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              <Link
-                href="/friends?tab=discover"
-                className={buttonStyles({ size: "sm", variant: "primary" })}
-              >
-                <UserPlus className="h-3.5 w-3.5" />
-                Find friends
-              </Link>
-              <Link
-                href="/calls"
-                className={buttonStyles({ size: "sm", variant: "secondary" })}
-              >
-                <Phone className="h-3.5 w-3.5" />
-                Call history
-              </Link>
-            </div>
-          </div>
-
-          <div className="flex gap-2.5 sm:shrink-0">
-            <div className="rounded-2xl border border-line bg-surface-2/45 px-4 py-3">
-              <div className="flex items-center gap-2 text-faint">
-                <Users className="h-3.5 w-3.5" />
-                <span className="text-[9px] font-semibold tracking-[0.14em] uppercase">
-                  Friends
-                </span>
-              </div>
-              <p className="mt-1.5 text-xl font-semibold tabular-nums tracking-[-0.03em]">
-                {loading ? "—" : friends.length}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-line bg-surface-2/45 px-4 py-3">
-              <div className="flex items-center gap-2 text-faint">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]" />
-                <span className="text-[9px] font-semibold tracking-[0.14em] uppercase">
-                  Live
-                </span>
-              </div>
-              <p className="mt-1.5 text-xl font-semibold tabular-nums tracking-[-0.03em]">
-                {loading ? "—" : onlineFriends.length}
-              </p>
-            </div>
+      <section className="rounded-2xl border border-line bg-surface/45 p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h1 className="text-[24px] font-semibold tracking-[-0.03em] sm:text-[28px]">
+            {greeting()}, {firstName}.
+          </h1>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/friends?tab=discover"
+              className={buttonStyles({ size: "sm", variant: "primary" })}
+            >
+              <UserPlus className="h-3.5 w-3.5" />
+              Find friends
+            </Link>
+            <Link
+              href="/calls"
+              className={buttonStyles({ size: "sm", variant: "secondary" })}
+            >
+              <Phone className="h-3.5 w-3.5" />
+              Call history
+            </Link>
           </div>
         </div>
       </section>
