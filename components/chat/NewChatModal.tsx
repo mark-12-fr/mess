@@ -179,7 +179,7 @@ export function NewChatModal({
             description="Find someone by name or username, then send a friend request."
             action={
               <Link
-                href="/friends?tab=discover"
+                href="/dashboard?tab=discover"
                 onClick={onClose}
                 className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-surface-2 px-4 text-xs font-semibold text-foreground transition hover:bg-surface-3"
               >

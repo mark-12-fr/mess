@@ -239,7 +239,7 @@ export function ConversationView({
             )}
           </Button>
           <Link
-            href="/friends"
+            href="/dashboard?tab=friends"
             aria-label="Open friends"
             title="Friends"
             className="ml-0.5 grid h-10 w-10 place-items-center rounded-full border border-line bg-surface-2/50 text-muted transition hover:bg-surface-3 hover:text-foreground"

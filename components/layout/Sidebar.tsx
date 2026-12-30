@@ -8,7 +8,6 @@ import {
   MessageCircle,
   Phone,
   UserRound,
-  Users,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Avatar } from "@/components/ui/Avatar";
@@ -25,7 +24,6 @@ const items = [
     icon: MessageCircle,
     match: ["/dashboard", "/chat"],
   },
-  { href: "/friends", label: "Friends", icon: Users, match: ["/friends"] },
   { href: "/calls", label: "Calls", icon: Phone, match: ["/calls"] },
   { href: "/profile", label: "Profile", icon: UserRound, match: ["/profile"] },
 ];

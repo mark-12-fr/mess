@@ -134,7 +134,7 @@ export function ProfileMenu() {
                 <ChevronRight className="ml-auto h-3.5 w-3.5 text-faint" />
               </Link>
               <Link
-                href="/friends"
+                href="/dashboard?tab=friends"
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-muted transition hover:bg-surface-2 hover:text-foreground"
               >

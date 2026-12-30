@@ -176,7 +176,7 @@ export function CallPickerModal({
             description="Add a friend first, then you can call them right from here."
             action={
               <Link
-                href="/friends?tab=discover"
+                href="/dashboard?tab=discover"
                 onClick={onClose}
                 className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-surface-2 px-4 text-xs font-semibold transition hover:bg-surface-3"
               >

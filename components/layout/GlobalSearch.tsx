@@ -138,7 +138,7 @@ export function GlobalSearch({
     }
     setOpen(false);
     onNavigate?.();
-    router.push(`/friends?q=${encodeURIComponent(user.username)}`);
+    router.push(`/dashboard?tab=discover&q=${encodeURIComponent(user.username)}`);
   }
 
   function submit(event: React.FormEvent) {
@@ -147,7 +147,7 @@ export function GlobalSearch({
     if (!trimmed) return;
     setOpen(false);
     onNavigate?.();
-    router.push(`/friends?q=${encodeURIComponent(trimmed)}`);
+    router.push(`/dashboard?tab=discover&q=${encodeURIComponent(trimmed)}`);
   }
 
   return (

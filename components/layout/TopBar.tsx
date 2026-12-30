@@ -92,7 +92,7 @@ export function TopBar() {
         </button>
 
         <Link
-          href="/friends?tab=requests"
+          href="/dashboard?tab=requests"
           aria-label={
             requestCount > 0
               ? `${requestCount} friend requests`
