@@ -2,14 +2,10 @@
 
 import Link from "next/link";
 import {
-  ArrowUpRight,
   MessageCircle,
   Phone,
-  ShieldCheck,
-  Sparkles,
   UserPlus,
   Users,
-  Video,
 } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
@@ -204,53 +200,6 @@ export default function DashboardPage() {
                 ))}
               </div>
             )}
-          </Card>
-
-          <Card className="relative overflow-hidden bg-surface/45 p-5">
-            <div
-              aria-hidden="true"
-              className="ig-gradient-soft pointer-events-none absolute inset-0"
-            />
-            <div className="relative">
-              <span className="grid h-10 w-10 place-items-center rounded-2xl border border-line bg-surface-2/70 text-[#e6683c]">
-                <Sparkles className="h-4 w-4" />
-              </span>
-              <h3 className="mt-3 text-[15px] font-semibold tracking-[-0.02em]">
-                Grow your circle
-              </h3>
-              <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
-                Search by name or @username, send a request, and start a thread
-                the second they accept.
-              </p>
-              <Link
-                href="/friends?tab=discover"
-                className="mt-4 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-foreground transition hover:gap-2"
-              >
-                Discover people
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </Card>
-
-          <Card className="bg-surface/45 p-5">
-            <div className="flex items-center gap-2 text-faint">
-              <ShieldCheck className="h-4 w-4" />
-              <span className="text-[9px] font-semibold tracking-[0.16em] uppercase">
-                How calls work
-              </span>
-            </div>
-            <p className="mt-2.5 text-[12px] leading-relaxed text-muted">
-              Voice and video travel directly between browsers over WebRTC. The
-              server only helps the two of you find each other.
-            </p>
-            <div className="mt-3.5 flex gap-2">
-              <span className="flex items-center gap-1.5 rounded-full border border-line bg-surface-2/60 px-2.5 py-1 text-[9.5px] font-medium text-muted">
-                <Phone className="h-3 w-3" /> Voice
-              </span>
-              <span className="flex items-center gap-1.5 rounded-full border border-line bg-surface-2/60 px-2.5 py-1 text-[9.5px] font-medium text-muted">
-                <Video className="h-3 w-3" /> Video
-              </span>
-            </div>
           </Card>
         </aside>
       </div>
