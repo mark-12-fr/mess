@@ -1,31 +1,18 @@
 "use client";
 
-import Link from "next/link";
 import {
   MessageCircle,
-  Phone,
-  UserPlus,
   Users,
 } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
-import { buttonStyles } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ConversationList } from "@/components/chat/ConversationList";
-import { useAuth } from "@/hooks/useAuth";
 import { useFriends } from "@/hooks/useFriends";
 import { useOpenConversation } from "@/hooks/useOpenConversation";
 import { useSocket } from "@/hooks/useWebSocket";
 import { cn } from "@/lib/utils";
 import type { FriendEntry } from "@/types";
-
-function greeting() {
-  const hour = new Date().getHours();
-  if (hour < 5) return "Still up";
-  if (hour < 12) return "Good morning";
-  if (hour < 18) return "Good afternoon";
-  return "Good evening";
-}
 
 function OnlineFriend({
   friend,
@@ -65,7 +52,6 @@ function OnlineFriend({
 }
 
 export default function DashboardPage() {
-  const { user } = useAuth();
   const { friends, loading } = useFriends();
   const { presence } = useSocket();
   const { open, busyUserId } = useOpenConversation();
@@ -73,35 +59,10 @@ export default function DashboardPage() {
   const onlineFriends = friends.filter(
     (friend) => (presence[friend.user.id] ?? friend.user.status) === "online",
   );
-  const firstName = user?.name.split(" ")[0] ?? "there";
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 md:px-8 md:py-8">
-      <section className="rounded-2xl border border-line bg-surface/45 p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-[24px] font-semibold tracking-[-0.03em] sm:text-[28px]">
-            {greeting()}, {firstName}.
-          </h1>
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              href="/friends?tab=discover"
-              className={buttonStyles({ size: "sm", variant: "primary" })}
-            >
-              <UserPlus className="h-3.5 w-3.5" />
-              Find friends
-            </Link>
-            <Link
-              href="/calls"
-              className={buttonStyles({ size: "sm", variant: "secondary" })}
-            >
-              <Phone className="h-3.5 w-3.5" />
-              Call history
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px] xl:gap-6">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px] xl:gap-6">
         <Card className="flex h-[560px] flex-col overflow-hidden bg-surface/45 md:h-[620px]">
           <ConversationList heading="Inbox" className="h-full pt-3" />
         </Card>
